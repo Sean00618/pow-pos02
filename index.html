@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Power of Positive Habits</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    :root {
+      --calm-blue: #1e2a38;
+      --calm-teal: #4fd1c5;
+      --calm-lavender: #9f7aea;
+      --calm-mist: #c3dafe;
+      --soft-gold: #f6e05e;
+      --text-main: #f7fafc;
+      --text-soft: #cbd5e0;
+      --bg-dark: #0d1117;
+      --bg-section: #111827;
+      --btn-hover: #63b3ed;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #2a3b4d 0%, #0d1117 60%, #0a0f14 100%);
+      color: var(--text-main);
+      font-family: system-ui, sans-serif;
+      margin: 0;
+      padding: 0;
+      padding-top: 70px;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* FLOATING TOP CTA BAR */
+    .floating-cta {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(135deg, rgba(79, 209, 197, 0.85), rgba(159, 122, 234, 0.85));
+      padding: 12px 0;
+      text-align: center;
+      z-index: 9999;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+      backdrop-filter: blur(6px);
+    }
+
+    .floating-cta-btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: #0d1117;
+      color: #f7fafc;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      border: 1px solid rgba(255,255,255,0.25);
+      transition: 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .floating-cta-btn:hover {
+      background: #1e2a38;
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(79, 209, 197, 0.75), 0 0 28px rgba(159, 122, 234, 0.55);
+    }
+
+    .floating-cta-btn::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(79, 209, 197, 0.45), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      transform: scale(0.6);
+    }
+
+    .floating-cta-btn:hover::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--soft-gold);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .hero {
+      margin-top: 24px;
+      background: linear-gradient(135deg, rgba(79, 209, 197, 0.18), rgba(159, 122, 234, 0.18));
+      padding: 28px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      line-height: 1.2;
+    }
+
+    .hero-title span {
+      color: var(--calm-teal);
+    }
+
+    .hero-sub {
+      margin-top: 12px;
+      color: var(--text-soft);
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--calm-teal), var(--btn-hover));
+      color: #0d1117;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 18px rgba(79, 209, 197, 0.75), 0 0 28px rgba(159, 122, 234, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(79, 209, 197, 0.45), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      transform: scale(0.6);
+    }
+
+    .btn-primary:hover::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .btn-secondary {
+      background: rgba(159,122,234,0.35);
+      color: var(--text-main);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(159,122,234,0.55);
+      transform: translateY(-2px);
+    }
+
+    .section {
+      background: var(--bg-section);
+      padding: 24px;
+      border-radius: 16px;
+      margin-top: 28px;
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.45);
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: var(--soft-gold);
+    }
+
+    .question {
+      color: var(--soft-gold);
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    .question span {
+      color: var(--text-main);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 0.85rem;
+    }
+
+    .disclosure {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      opacity: 0.85;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- FLOATING CTA BAR -->
+  <div class="floating-cta">
+    <a href="https://8b9d0lqjcar32e6zfvrikaqhtu.hop.clickbank.net/?&traffic_source=Facebook_TicToc&traffic_type=organic"
+       class="floating-cta-btn">
+      Start Your Positive Habit Transformation
+    </a>
+  </div>
+
+  <div class="page">
+
+    <!-- HEADER -->
+    <div>
+      <div class="brand">IRONCLAD HABIT ENGINE</div>
+      <div class="tagline">Power of Positive Habits · Calm Mind · Intentional Living</div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <h1 class="hero-title">
+        Power of <span>Positive Habits</span><br>
+        Build the Life Your Patterns Keep Delaying.
+      </h1>
+
+      <p class="hero-sub">
+        This page is designed to help you recognize your patterns, shift your mindset, and build habits that
+        support the future you want — calmly, intentionally, and consistently.
+      </p>
+
+      <!-- TOP CTA -->
+      <div style="margin-top:22px;">
+        <a href="https://8b9d0lqjcar32e6zfvrikaqhtu.hop.clickbank.net/?&traffic_source=Facebook_TicToc&traffic_type=organic"
+           class="btn btn-primary">
+          Start Your Positive Habit Transformation
+        </a>
+      </div>
+
+      <h3 style="margin-top:24px; color:var(--soft-gold); font-size:1.1rem;">
+        Ask yourself these questions…
+      </h3>
+
+      <div class="question">
+        • <span>Do you repeat the same habits even when you want to change?</span>
+      </div>
+      <div class="question">
+        • <span>Do you start strong, then slip back into old routines?</span>
+      </div>
+      <div class="question">
+        • <span>Do your habits run your life more than your decisions do?</span>
+      </div>
+    </div>
+
+    <!-- SECTION 1 -->
+    <div class="section">
+      <div class="section-title">Are Your Habits Quietly Deciding Your Future?</div>
+
+      <p>
+        Habits shape your mornings, your energy, your confidence, and your opportunities. Most habits weren’t
+        chosen — they were repeated until they became automatic. But automatic doesn’t mean permanent.
+      </p>
+
+      <div class="question">
+        • <span>Do you wake up reacting instead of creating your day?</span>
+      </div>
+      <div class="question">
+        • <span>Do you delay action because comfort feels easier?</span>
+      </div>
+      <div class="question">
+        • <span>Do you feel stuck in routines that don’t match your goals?</span>
+      </div>
+
+      <!-- MIDDLE CTA -->
+      <div style="margin-top:20px;">
+        <a href="https://8b9d0lqjcar32e6zfvrikaqhtu.hop.clickbank.net/?&traffic_source=Facebook_TicToc&traffic_type=organic"
+           class="btn btn-primary">
+          Begin Your Habit Reset Today
+        </a>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section">
+      <div class="section-title">Your Habit Loop: Trigger → Routine → Reward</div>
+
+      <p>
+        Every habit follows a loop. When you understand the loop, you can rewrite it. You don’t need motivation —
+        you need structure.
+      </p>
+
+      <p><strong style="color:var(--soft-gold);">Trigger:</strong> Stress, boredom, uncertainty.</p>
+      <p><strong style="color:var(--soft-gold);">Old Routine:</strong> Scrolling, delaying, escaping.</p>
+      <p><strong style="color:var(--soft-gold);">Old Reward:</strong> Temporary relief, long-term regret.</p>
+
+      <p><strong style="color:var(--soft-gold);">New Routine:</strong> One small action aligned with your goals.</p>
+      <p><strong style="color:var(--soft-gold);">New Reward:</strong> Progress, clarity, self-respect.</p>
+
+      <!-- CTA -->
+      <div style="margin-top:20px;">
+        <a href="https://8b9d0lqjcar32e6zfvrikaqhtu.hop.clickbank.net/?&traffic_source=Facebook_TicToc&traffic_type=organic"
+           class="btn btn-primary">
+          Rewrite Your Habit Loop
+        </a>
+      </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section">
+      <div class="section-title">Mini Guide: 5 Moves to Build Positive Habits</div>
+
+      <p><strong style="color:var(--soft-gold);">1. Name the Pattern:</strong> “I default to comfort.”</p>
+      <p><strong style="color:var(--soft-gold);">2. Set a Rule:</strong> “Growth before comfort.”</p>
+      <p><strong style="color:var(--soft-gold);">3. Choose a Replacement Habit:</strong> One small action.</p>
+      <p><strong style="color:var(--soft-gold);">4. Create a Trigger Reminder:</strong> A phrase or alarm.</p>
+      <p><strong style="color:var(--soft-gold);">5. Reward the New Habit:</strong> Track wins.</p>
+
+      <!-- CTA -->
+      <div style="margin-top:20px;">
+        <a href="https://8b9d0lqjcar32e6zfvrikaqhtu.hop.clickbank.net/?&traffic_source=Facebook_TicToc&traffic_type=organic"
+           class="btn btn-primary">
+          Get Your Positive Habit Blueprint
+        </a>
+      </div>
+    </div>
+
+    <!-- BOTTOM CTA -->
+    <div class="section" style="text-align:center;">
+      <div class="section-title">Ready to Transform Your Habits?</div>
+
+      <p>Your future is built one habit at a time. Start with one step — today.</p>
+
+      <a href="https://8b9d0lqjcar32e6zfvrikaqhtu.hop.clickbank.net/?&traffic_source=Facebook_TicToc&traffic_type=organic"
+         class="btn btn-primary" style="margin-top:18px;">
+        Start the Power of Positive Habits Program
+      </a>
+    </div>
+
+    <!-- FOOTER + DISCLOSURE -->
+    <footer>
+      <div>
+        © 2026 Ironclad Habit Engine · All Rights Reserved
+      </div>
+
+      <div class="disclosure">
+        This page contains affiliate recommendations. If you choose to make a purchase, I may receive a commission
+        at no additional cost to you. AI CREATED.
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
